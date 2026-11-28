@@ -1,0 +1,109 @@
+{
+  "total_nodes": 103,
+  "total_edges": 195,
+  "density": 0.018561,
+  "is_dag": true,
+  "stage_counts": {
+    "Tier-2 Supplier": 40,
+    "Tier-1 Supplier": 30,
+    "Manufacturer": 15,
+    "Port": 12,
+    "Distributor": 6
+  },
+  "country_counts": {
+    "Malaysia": 12,
+    "Japan": 11,
+    "Vietnam": 10,
+    "Taiwan": 10,
+    "India": 9,
+    "China": 8,
+    "Thailand": 7,
+    "Mexico": 7,
+    "USA": 6,
+    "Germany": 6,
+    "Netherlands": 5,
+    "South Korea": 4,
+    "Singapore": 1,
+    "Belgium": 1
+  },
+  "industry_counts": {
+    "Electronics": 18,
+    "Textiles": 16,
+    "Automotive Parts": 15,
+    "Metals": 12,
+    "Semiconductors": 9,
+    "Plastics": 9,
+    "Batteries": 6
+  },
+  "degree_stats": {
+    "mean_in_degree": 1.89,
+    "max_in_degree": 6,
+    "mean_out_degree": 1.89,
+    "max_out_degree": 3
+  },
+  "edge_days_stats": {
+    "mean_days": 19.81,
+    "median_days": 19.0,
+    "max_days": 45
+  },
+  "buffer_days_stats": {
+    "mean_buffer": 4.17,
+    "median_buffer": 4.0
+  },
+  "top_bottleneck_ports": [
+    {
+      "id": "PORT-010",
+      "name": "Chennai",
+      "country": "India",
+      "upstream_suppliers_and_mfrs": 49,
+      "downstream_distributors": 3,
+      "in_degree": 3,
+      "out_degree": 3
+    },
+    {
+      "id": "PORT-003",
+      "name": "Singapore",
+      "country": "Singapore",
+      "upstream_suppliers_and_mfrs": 40,
+      "downstream_distributors": 2,
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "PORT-002",
+      "name": "Shenzhen",
+      "country": "China",
+      "upstream_suppliers_and_mfrs": 38,
+      "downstream_distributors": 2,
+      "in_degree": 4,
+      "out_degree": 2
+    },
+    {
+      "id": "PORT-007",
+      "name": "Antwerp",
+      "country": "Belgium",
+      "upstream_suppliers_and_mfrs": 28,
+      "downstream_distributors": 1,
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "id": "PORT-011",
+      "name": "Nhava Sheva",
+      "country": "India",
+      "upstream_suppliers_and_mfrs": 28,
+      "downstream_distributors": 2,
+      "in_degree": 2,
+      "out_degree": 2
+    },
+    {
+      "id": "PORT-006",
+      "name": "Hamburg",
+      "country": "Germany",
+      "upstream_suppliers_and_mfrs": 27,
+      "downstream_distributors": 1,
+      "in_degree": 1,
+      "out_degree": 1
+    }
+  ]
+}
