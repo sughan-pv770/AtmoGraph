@@ -1,0 +1,49 @@
+{
+  "epochs": 3,
+  "comparisons": [
+    {
+      "config": "2-layer (h=64)",
+      "layers": 2,
+      "hidden": 64,
+      "parameters": 60419,
+      "train_seconds": 2.9,
+      "delay_mae_affected": 4.996,
+      "delay_r2_in_scope": 0.365,
+      "affected_f1": 0.7727,
+      "arrival_mae_days": 4.182
+    },
+    {
+      "config": "3-layer (h=64)",
+      "layers": 3,
+      "hidden": 64,
+      "parameters": 85571,
+      "train_seconds": 3.9,
+      "delay_mae_affected": 2.956,
+      "delay_r2_in_scope": 0.7465,
+      "affected_f1": 0.7927,
+      "arrival_mae_days": 4.436
+    },
+    {
+      "config": "5-layer (h=32)",
+      "layers": 5,
+      "hidden": 32,
+      "parameters": 35171,
+      "train_seconds": 3.3,
+      "delay_mae_affected": 3.709,
+      "delay_r2_in_scope": 0.5907,
+      "affected_f1": 0.8253,
+      "arrival_mae_days": 9.386
+    },
+    {
+      "config": "5-layer (h=64, full)",
+      "layers": 5,
+      "hidden": 64,
+      "parameters": 135875,
+      "train_seconds": 5.9,
+      "delay_mae_affected": 3.988,
+      "delay_r2_in_scope": 0.5659,
+      "affected_f1": 0.8051,
+      "arrival_mae_days": 4.951
+    }
+  ]
+}

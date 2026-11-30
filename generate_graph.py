@@ -13,7 +13,8 @@ Usage:
 
   python generate_graph.py --dry-run      # only generate and print counts
   python generate_graph.py --wipe         # delete old data, then load
-  python generate_graph.py --wipe --t2 400 --t1 300 --mfr 100   # bigger graph
+  python generate_graph.py --wipe --t2 40 --t1 30 --mfr 15      # small demo graph
+  (defaults: 600 tier-2, 350 tier-1, 120 manufacturers -> 1,088 nodes)
 """
 import argparse
 import os
@@ -32,7 +33,10 @@ REGIONS = ["North America", "Europe", "South Asia", "East Asia",
            "Latin America", "Middle East"]
 
 
-def generate(n_t2=40, n_t1=30, n_mfr=15, seed=42):
+DEFAULT_T2, DEFAULT_T1, DEFAULT_MFR = 600, 350, 120   # 1,088 nodes in total
+
+
+def generate(n_t2=DEFAULT_T2, n_t1=DEFAULT_T1, n_mfr=DEFAULT_MFR, seed=42):
     """Return (nodes, edges). nodes: {label: [props]}, edges: [(rel, src_label, dst_label, src_id, dst_id, props)]"""
     rng = random.Random(seed)
 
@@ -81,6 +85,16 @@ def generate(n_t2=40, n_t1=30, n_mfr=15, seed=42):
             lambda: {"weight": round(rng.uniform(0.3, 1.0), 2), "transit_days": rng.randint(2, 15)})
     connect("SHIPS_TO", "Port", "Distributor", ports, dists, 1, 3,
             lambda: {"weight": round(rng.uniform(0.3, 1.0), 2), "transit_days": rng.randint(5, 35)})
+
+    # Inventory buffer (days of safety stock) per node. Uses its own RNG so the
+    # topology above stays identical for a given seed. The ripple model uses it:
+    # a node with a bigger buffer absorbs more of an incoming delay.
+    buf_rng = random.Random(seed * 7919 + 1)
+    buffer_ranges = {"Supplier": (0, 8), "Manufacturer": (2, 10), "Port": (0, 4), "Distributor": (2, 10)}
+    for label, items in nodes.items():
+        lo, hi = buffer_ranges[label]
+        for n in items:
+            n["buffer_days"] = buf_rng.randint(lo, hi)
     return nodes, edges
 
 
@@ -123,9 +137,9 @@ def load(nodes, edges, uri, user, password, wipe, database="neo4j"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--t2", type=int, default=40, help="number of tier-2 suppliers")
-    ap.add_argument("--t1", type=int, default=30, help="number of tier-1 suppliers")
-    ap.add_argument("--mfr", type=int, default=15, help="number of manufacturers")
+    ap.add_argument("--t2", type=int, default=DEFAULT_T2, help="number of tier-2 suppliers")
+    ap.add_argument("--t1", type=int, default=DEFAULT_T1, help="number of tier-1 suppliers")
+    ap.add_argument("--mfr", type=int, default=DEFAULT_MFR, help="number of manufacturers")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--wipe", action="store_true", help="delete all existing data first")
     ap.add_argument("--dry-run", action="store_true", help="generate only, do not connect")
