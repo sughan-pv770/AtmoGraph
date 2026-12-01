@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rotterdam-strike",
+    "title": "European Port Strike (Rotterdam)",
+    "category": "Maritime",
+    "headline": "Dockworkers launch indefinite strike at the Port of Rotterdam, halting container traffic"
+  },
+  {
+    "id": "taiwan-semiconductors",
+    "title": "Taiwan Semiconductor Fab Fire",
+    "category": "Semiconductors",
+    "headline": "Massive fire breaks out at Taiwanese chipmaker's fabrication plant"
+  },
+  {
+    "id": "china-typhoon",
+    "title": "East Asia Typhoon (Shanghai & Shenzhen)",
+    "category": "Weather",
+    "headline": "Typhoon forces closure of Shanghai and Shenzhen terminals for three days"
+  },
+  {
+    "id": "us-west-coast",
+    "title": "US West Coast Port Congestion",
+    "category": "Logistics",
+    "headline": "Severe congestion at Los Angeles and Long Beach as container backlog grows"
+  },
+  {
+    "id": "japan-earthquake",
+    "title": "Japan Electronics & Auto Earthquake",
+    "category": "Natural Disaster",
+    "headline": "Earthquake in Japan disrupts electronics and automotive parts production"
+  },
+  {
+    "id": "germany-metals",
+    "title": "Germany Specialty Metals Export Controls",
+    "category": "Geopolitical",
+    "headline": "Germany imposes export controls on specialty metals"
+  }
+]
