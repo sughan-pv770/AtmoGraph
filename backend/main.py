@@ -13,12 +13,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.db import db
+from backend.export import prediction_to_csv
 from backend.nlp import analyze
+from backend.reroute import suggest_reroutes
 from generate_graph import generate as generate_mock_graph
 from ml.graph import SupplyGraph, from_generator, from_records
 from ml.predict import predict_ripple
@@ -89,6 +91,16 @@ class NewsAnalysisRequest(BaseModel):
 
 class DisruptionScenarioRequest(BaseModel):
     seeds: dict[str, float]  # {node_id: severity 0.0 - 1.0}
+
+
+class RerouteRequest(BaseModel):
+    disrupted_ids: list[str]
+    predicted_delays: dict[str, float] = {}
+
+
+class ExportReportRequest(BaseModel):
+    seeds: dict[str, float]
+    horizon_days: int = 90
 
 
 # --- REST Endpoints ---
@@ -261,6 +273,32 @@ def analyze_news_text(req: NewsAnalysisRequest) -> dict[str, Any]:
 def predict_ripple_effect(req: DisruptionScenarioRequest) -> dict[str, Any]:
     g = get_current_supply_graph()
     return predict_ripple(g, req.seeds)
+
+
+@app.get("/api/scenarios")
+def get_preset_scenarios() -> list[dict[str, Any]]:
+    path = ROOT_DIR / "data" / "scenarios.json"
+    if not path.exists():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.post("/api/mitigate/reroute")
+def mitigate_via_reroute(req: RerouteRequest) -> dict[str, Any]:
+    g = get_current_supply_graph()
+    return suggest_reroutes(g, req.disrupted_ids, req.predicted_delays)
+
+
+@app.post("/api/export/report")
+def export_risk_report(req: ExportReportRequest) -> Response:
+    g = get_current_supply_graph()
+    pred = predict_ripple(g, req.seeds)
+    csv_text = prediction_to_csv(pred, horizon_days=req.horizon_days)
+    return Response(
+        content=csv_text,
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=atmograph_risk_report.csv"},
+    )
 
 
 # --- Week 4: Real-time WebSocket Streaming ---
