@@ -1,0 +1,11 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env
+frontend/node_modules/
+frontend/dist/
+notebooks/
+docs/
+tests/
+DAILY_COMMITS.md
