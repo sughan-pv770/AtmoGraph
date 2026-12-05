@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   analyzeNews,
+  downloadRiskReportCsv,
   fetchGraph,
   fetchNewsFeed,
   fetchNodeDetails,
+  fetchReroutes,
   fetchStats,
   predictRipple,
 } from "./api";
 import DisruptionFeed from "./components/DisruptionFeed";
 import NodeInspector from "./components/NodeInspector";
+import RippleAnalytics, { type RerouteRecommendation } from "./components/RippleAnalytics";
 import SupplyChainGraph from "./components/SupplyChainGraph";
 import type {
   GraphLink,
@@ -40,6 +43,7 @@ export default function App() {
   const [nlpAnalyzing, setNlpAnalyzing] = useState<boolean>(false);
   const [activeNlpResult, setActiveNlpResult] = useState<NLPAnalysisResult | null>(null);
   const [predictionData, setPredictionData] = useState<RipplePredictionResponse | null>(null);
+  const [reroutes, setReroutes] = useState<RerouteRecommendation[]>([]);
 
   // Timeline Slider (30 / 60 / 90 days out)
   const [timelineDays, setTimelineDays] = useState<number>(90);
@@ -90,6 +94,13 @@ export default function App() {
         const pred = await predictRipple(nlp.seeds);
         setPredictionData(pred);
 
+        const delayMap: Record<string, number> = {};
+        for (const p of pred.nodes) {
+          if (p.affected) delayMap[p.id] = p.predicted_delay;
+        }
+        const rr = await fetchReroutes(Object.keys(nlp.seeds), delayMap);
+        setReroutes(rr.recommendations ?? []);
+
         // Merge GNN predictions into nodes for visual highlighting
         const predMap = new Map(pred.nodes.map((p) => [p.id, p]));
         setNodes((prev) =>
@@ -120,6 +131,7 @@ export default function App() {
   const handleResetSimulation = () => {
     setActiveNlpResult(null);
     setPredictionData(null);
+    setReroutes([]);
     setNodes((prev) =>
       prev.map((n) => ({
         ...n,
@@ -304,6 +316,16 @@ export default function App() {
           </div>
 
           <div className="drawer-content">
+            <RippleAnalytics
+              prediction={predictionData}
+              horizonDays={timelineDays}
+              reroutes={reroutes}
+              onExportCsv={() => {
+                if (activeNlpResult?.seeds) {
+                  void downloadRiskReportCsv(activeNlpResult.seeds, timelineDays);
+                }
+              }}
+            />
             {activeTab === "feed" ? (
               <DisruptionFeed
                 newsList={newsFeed}

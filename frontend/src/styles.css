@@ -678,3 +678,95 @@ body,
   color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+/* Ripple Analytics & Rerouting Panel */
+.analytics-strip {
+  margin: 12px 14px 4px;
+  padding: 10px 12px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.export-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #38bdf8;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #334155;
+}
+
+.stage-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.stage-bar-item {
+  background: #070d19;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 6px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stage-bar-lbl {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.stage-bar-cnt {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.stage-bar-delay {
+  font-size: 10px;
+  color: #fb923c;
+}
+
+.reroute-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid #1e293b;
+}
+
+.reroute-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #e2e8f0;
+}
+
+.saved-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+}

@@ -162,7 +162,7 @@ export default function NodeInspector({ details, loading, onSelectNode }: Props)
                   >
                     <div>
                       <span className="entity-name">{d.name}</span>
-                      <span className="entity-sub">{d.rel_type}</span>
+                      <span className="entity-sub">{d.label}</span>
                     </div>
                     <span className="days-tag">{d.days}d</span>
                   </button>
@@ -188,7 +188,7 @@ export default function NodeInspector({ details, loading, onSelectNode }: Props)
                     <div>
                       <span className="entity-name">{u.name}</span>
                       <span className="entity-sub">
-                        {u.country ?? u.region} • {u.industry ?? u.rel_type}
+                        {u.country ?? u.region} • {u.industry ?? u.label}
                       </span>
                     </div>
                     <span className="days-tag">{u.days}d lead</span>

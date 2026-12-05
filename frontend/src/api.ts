@@ -58,3 +58,38 @@ export async function predictRipple(seeds: Record<string, number>): Promise<Ripp
   if (!res.ok) throw new Error("GNN prediction request failed");
   return res.json();
 }
+
+export async function fetchReroutes(
+  disruptedIds: string[],
+  predictedDelays: Record<string, number>
+) {
+  const res = await fetch("/api/mitigate/reroute", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      disrupted_ids: disruptedIds,
+      predicted_delays: predictedDelays,
+    }),
+  });
+  if (!res.ok) return { disrupted_count: 0, recommendations: [] };
+  return res.json();
+}
+
+export async function downloadRiskReportCsv(
+  seeds: Record<string, number>,
+  horizonDays: number
+): Promise<void> {
+  const res = await fetch("/api/export/report", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ seeds, horizon_days: horizonDays }),
+  });
+  if (!res.ok) throw new Error("CSV export failed");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `atmograph_risk_report_${horizonDays}d.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
