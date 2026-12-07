@@ -64,3 +64,24 @@ Open **http://localhost:5173** in your browser!
 - **Week 3:** PyTorch Geometric Graph Neural Network (node regression) to predict downstream delay days across multi-hop paths.
 - **Week 4:** Real-time FastAPI WebSocket streaming, 30/60/90-day timeline slider, Docker containerization, EDA notebook, evaluation report & presentation.
 
+
+---
+
+## Docker Deployment (Full Stack)
+
+Run Neo4j, FastAPI, and the React dashboard together in containers:
+
+```powershell
+docker compose up --build
+```
+
+- Dashboard: `http://localhost:5173`
+- FastAPI Docs: `http://localhost:8000/docs`
+- Neo4j Browser: `http://localhost:7474`
+
+## Additional Modules
+- **EDA Notebook:** `notebooks/eda.ipynb` (`python notebooks/eda.py`)
+- **GNN Ablation Study:** `python -m ml.ablation`
+- **Proactive Rerouting API:** `POST /api/mitigate/reroute`
+- **CSV Risk Report Export:** `POST /api/export/report`
+- **Automated Tests:** `pytest -v`

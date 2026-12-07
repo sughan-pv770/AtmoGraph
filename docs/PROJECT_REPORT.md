@@ -64,3 +64,12 @@ The Graph Neural Network demonstrates significant predictive superiority over no
 - [x] **Test Suite**: Automated Pytest verification for generator, NLP, GNN inference, and REST APIs.
 - [x] **Version Control**: Modular, descriptive git commits pushed to the repository.
 
+
+---
+
+### Weeks 3–4 Production Hardening & Final Extensions
+- **Exploratory Data Analysis (`notebooks/eda.ipynb`, `notebooks/eda.py`)**: Analyzed DAG topology, degree distributions, industry/country concentrations, and top bottleneck container ports by upstream supplier exposure.
+- **Proactive Shipment Rerouting Engine (`backend/reroute.py`, `POST /api/mitigate/reroute`)**: Identifies healthy alternate ports/suppliers covering impacted downstream hubs and estimates delay days saved.
+- **GNN Depth & Width Ablation Study (`ml/ablation.py`)**: Benchmarked 2-layer, 3-layer, and 5-layer `RippleGNN` architectures to validate that 5 message-passing layers capture the full 4-hop supply chain cascade.
+- **Executive Risk Export & Stage Analytics (`backend/export.py`, `RippleAnalytics.tsx`)**: Added stage-by-stage predicted delay metrics and downloadable CSV risk reports (`POST /api/export/report`).
+- **Docker Containerization & CI (`Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`)**: Full multi-container deployment (Neo4j + FastAPI + React/Nginx) with automated GitHub Actions testing.
